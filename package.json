@@ -1,0 +1,59 @@
+{
+  "name": "@1claw/vercel-ai",
+  "version": "0.1.0",
+  "description": "Vault-backed, policy-checked credential resolution for Vercel AI SDK tools. Secrets resolve just-in-time from the 1Claw vault, deny-by-default, never on disk.",
+  "type": "module",
+  "license": "MIT",
+  "author": "1Claw <kevin@kevinjonescreates.com>",
+  "homepage": "https://1claw.xyz/for-ai",
+  "keywords": [
+    "1claw",
+    "vercel-ai-sdk",
+    "ai",
+    "secrets",
+    "vault",
+    "ai-agents",
+    "credentials",
+    "zero-trust",
+    "tool-calling",
+    "typescript"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "example": "node --import tsx examples/weather.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@1claw/sdk": "^0.34.0"
+  },
+  "peerDependencies": {
+    "ai": ">=4 <7",
+    "zod": "^3.23.0 || ^4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "ai": "^6.0.0",
+    "tsup": "^8.3.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "zod": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
